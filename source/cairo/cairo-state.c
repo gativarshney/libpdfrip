@@ -452,9 +452,13 @@ colorspace_lookup(pdfio_dict_t     *res_dict,	// I - Resource dictionary
 
     *is_icc = true;
   }
+  else if (!strcmp(family, "Pattern"))
+  {
+    // /Pattern, [/Pattern] or [/Pattern base] for uncolored tiling patterns
+    *cs = CS_PATTERN;
+  }
   else if (!strcmp(family, "Lab") || !strcmp(family, "Indexed") ||
-	   !strcmp(family, "Separation") || !strcmp(family, "DeviceN") ||
-	   !strcmp(family, "Pattern"))
+	   !strcmp(family, "Separation") || !strcmp(family, "DeviceN"))
   {
     // A color space, but its colors cannot be converted here
     *cs = CS_OTHER;
@@ -494,10 +498,11 @@ colorspace_select(pdfio_dict_t     *res_dict,	// I - Resource dictionary
 
   // The initial color is black, or 0.0 for all components of an ICCBased
   // color space, which is no ink with 4 components.  The color stays as it
-  // is for a color space that is not handled.
+  // is for a color space that is not handled and for a Pattern color space,
+  // where only text is painted with it.
   if (new_cs == CS_DEVICE_CMYK && is_icc)
     rgb[0] = rgb[1] = rgb[2] = 1.0;
-  else if (new_cs != CS_OTHER)
+  else if (new_cs != CS_OTHER && new_cs != CS_PATTERN)
     rgb[0] = rgb[1] = rgb[2] = 0.0;
 }
 

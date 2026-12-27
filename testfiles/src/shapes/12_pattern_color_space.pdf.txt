@@ -1,0 +1,54 @@
+#
+# Source of the sample file testfiles/input/shapes/12_pattern_color_space.pdf.
+# Generate the PDF file with testfiles/tools/mkpdf.py.
+#
+# Copyright 2026 Gati Varshney
+#
+# Licensed under Apache License v2.0.  See the file "LICENSE" for more
+# information.
+#
+# One page, 300 x 200 points.  The Pattern color space is selected with cs
+# and CS, but no pattern is set, so the fills and strokes in it paint
+# nothing.  Every box has a gray frame; a frame that stays empty marks
+# a fill that must not be painted.  No fonts and no images.
+#
+
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] /Contents 4 0 R /Resources << >> >>
+endobj
+
+4 0 obj
+<< >>
+stream
+# Gray frames around the eight boxes
+q 2 w 0.7 G
+18 128 54 49 re 88 128 54 49 re 158 128 54 49 re 228 128 54 49 re
+18 58 54 49 re 88 58 54 49 re 158 58 54 49 re 228 58 54 49 re S
+Q
+4 w
+# Row 1, fill: green, nothing in the Pattern color space, only the red
+# outline for B, blue after rg
+0 0.6 0 rg 20 130 50 45 re f
+/Pattern cs 90 130 50 45 re f
+0.8 0 0 RG 160 130 50 45 re B
+0 0 1 rg 230 130 50 45 re f
+# Row 2: only the blue fill for B with the stroke in the Pattern color
+# space, nothing inside q and Q, blue again after Q, gray after cs and sc
+/Pattern CS 20 60 50 45 re B
+q /Pattern cs 90 60 50 45 re f Q
+160 60 50 45 re f
+/Pattern cs /DeviceGray cs 0.5 sc 230 60 50 45 re f
+# Lines: nothing in the Pattern color space, red after RG
+8 w
+20 35 m 280 35 l S
+0.8 0 0 RG 20 18 m 280 18 l S
+endstream
+endobj

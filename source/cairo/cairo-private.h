@@ -33,6 +33,7 @@ typedef enum
   CS_DEVICE_RGB,
   CS_DEVICE_CMYK,
   CS_OTHER,				// Not handled, its colors are skipped
+  CS_PATTERN,				// Patterns are not drawn, only text is painted
 } p2c_colorspace_t;
 
 // Clipping to apply after the current path is painted

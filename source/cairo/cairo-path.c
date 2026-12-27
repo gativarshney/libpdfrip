@@ -24,6 +24,15 @@ _apply_fill_color(p2c_device_t *dev)		// I - Active Rendering Context
   // Target the graphics state at the top of the stack.
   graphics_state_t *gs = &dev->gstack[dev->gstack_ptr];
 
+  // Patterns are not drawn, a path in a Pattern color space paints nothing.
+  // The transparent source leaves the page as it is and the path is used up
+  // as usual.
+  if (gs->fill_colorspace == CS_PATTERN)
+  {
+    cairo_set_source_rgba(dev->cr, 0.0, 0.0, 0.0, 0.0);
+    return;
+  }
+
   // Apply RGB and alpha transparency to the Cairo context.
   cairo_set_source_rgba(dev->cr, gs->fill_rgb[0], gs->fill_rgb[1], gs->fill_rgb[2], gs->fill_alpha);
 }
@@ -40,8 +49,12 @@ _apply_stroke_color(p2c_device_t *dev)		// I - Active Rendering Context
   // Target the graphics state at the top of the stack.
   graphics_state_t *gs = &dev->gstack[dev->gstack_ptr];
 
-  // Sets Cairo source to the current stroke color settings.
-  cairo_set_source_rgba(dev->cr, gs->stroke_rgb[0], gs->stroke_rgb[1], gs->stroke_rgb[2], gs->stroke_alpha);
+  // Sets Cairo source to the current stroke color settings.  Nothing is
+  // painted in a Pattern color space, see _apply_fill_color().
+  if (gs->stroke_colorspace == CS_PATTERN)
+    cairo_set_source_rgba(dev->cr, 0.0, 0.0, 0.0, 0.0);
+  else
+    cairo_set_source_rgba(dev->cr, gs->stroke_rgb[0], gs->stroke_rgb[1], gs->stroke_rgb[2], gs->stroke_alpha);
 
   // Line width 0 is the thinnest line that can be drawn, 1 pixel wide
   if (gs->line_width == 0.0)

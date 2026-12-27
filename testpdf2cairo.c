@@ -92,6 +92,7 @@ static renderer_test_t manual_tests[] =
   { "TestTables", 		"shapes/TestTables.pdf",		"", "T", ""},
   { "Line styles", 		"shapes/10_line_styles.pdf", 	"", "T", ""},
   { "Color operators", 		"shapes/11_color_operators.pdf", "", "T", ""},
+  { "Pattern color space", 	"shapes/12_pattern_color_space.pdf", "", "T", ""},
   { "simpleText", 		"text/simpleText.pdf", 	"", "T", ""},
   { "TextColumnWise", 		"text/TextColumnWise.pdf", 	"", "T", ""},
   { "TextColumnWithMultipleFont", "text/TextColumnWithMultipleFont.pdf", "", "T", ""},

@@ -108,7 +108,13 @@ device_fill_image_mask(p2c_device_t    *dev,
 {
   graphics_state_t	*gs = &dev->gstack[dev->gstack_ptr];
   cairo_t		*cr = dev->cr;
-  cairo_pattern_t	*alpha = image_pattern(cr, mask, interpolate);
+  cairo_pattern_t	*alpha;
+
+  // Patterns are not drawn, a mask in a Pattern color space paints nothing
+  if (gs->fill_colorspace == CS_PATTERN)
+    return;
+
+  alpha = image_pattern(cr, mask, interpolate);
 
   cairo_save(cr);
 
